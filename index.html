@@ -1,382 +1,287 @@
 <!doctype html>
 <html lang="uz">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hotel Management</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Management</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo"><h2>HOTEL PRO</h2></div>
+      <nav class="menu">
+        <a href="#dashboard" class="active">Bosh sahifa</a>
+        <a href="#roomsSection">Xonalar</a>
+        <a href="#guestsSection">Mehmonlar</a>
+        <a href="#bookingsSection">Bronlar</a>
+        <a href="#paymentsSection">To‘lovlar</a>
+      </nav>
+    </aside>
 
-  <body>
-    <div class="container">
-      <!-- 1. SIDEBAR: Yon menyu -->
-      <aside class="sidebar">
-        <div class="logo">
-          <h2>HOTEL PRO</h2>
-        </div>
-
-        <!-- Menyu bo'limlari -->
-        <nav class="menu">
-          <a href="#" class="active">Bosh sahifa</a>
-          <a href="#">Xonalar</a>
-          <a href="#">Mehmonlar</a>
-          <a href="#">Bronlar</a>
-          <a href="#">To‘lovlar</a>
-        </nav>
-      </aside>
-
-      <!-- 2. MAIN CONTENT: Asosiy kontent -->
-      <main class="main-content">
-        <!-- 2.1. NAVBAR: Yuqori panel -->
-        <header class="navbar">
-          <h2>Bosh sahifa</h2>
-
-          <div class="navbar-actions">
-            <!-- Xonalarni qidirish -->
-            <input type="text" id="search" placeholder="Xona qidirish..." />
-
-            <!-- Administrator profili -->
-            <div class="profile">
-              <div class="profile-img">A</div>
-              <div>
-                <h4>Administrator</h4>
-                <p>Admin</p>
-              </div>
+    <main class="main-content">
+      <header class="navbar">
+        <h2>Bosh sahifa</h2>
+        <div class="navbar-actions">
+          <input type="text" id="search" placeholder="Xona qidirish...">
+          <div class="profile">
+            <div class="profile-img">A</div>
+            <div>
+              <h4>Administrator</h4>
+              <p>Admin</p>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <!-- 2.2. DASHBOARD: Statistik ma'lumotlar -->
-        <section class="dashboard">
-          <!-- Jami xonalar -->
-          <div class="stats-card">
-            <h3>Jami xonalar</h3>
-            <h2 id="totalRooms"></h2>
-            <p>Mehmonxona xonalari</p>
-          </div>
+      <section class="dashboard" id="dashboard">
+        <div class="stats-card">
+          <h3>Jami xonalar</h3>
+          <h2 id="totalRooms">0</h2>
+          <p>Mehmonxona xonalari</p>
+        </div>
+        <div class="stats-card">
+          <h3>Jami mehmonlar</h3>
+          <h2>128</h2>
+          <p>Ro‘yxatdan o‘tgan mehmonlar</p>
+        </div>
+        <div class="stats-card">
+          <h3>Jami bronlar</h3>
+          <h2>86</h2>
+          <p>Barcha bronlar</p>
+        </div>
+        <div class="stats-card">
+          <h3>Jami daromad</h3>
+          <h2>12,450,000</h2>
+          <p>So‘m</p>
+        </div>
+      </section>
 
-          <!-- Jami mehmonlar -->
-          <div class="stats-card">
-            <h3>Jami mehmonlar</h3>
-            <h2>128</h2>
-            <p>Ro‘yxatdan o‘tgan mehmonlar</p>
-          </div>
+      <section class="recent-bookings">
+        <h2>So‘nggi bronlar</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Mehmon</th>
+              <th>Xona</th>
+              <th>Kelish sanasi</th>
+              <th>Ketish sanasi</th>
+              <th>Holati</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ali Valiyev</td>
+              <td>101</td>
+              <td>23.12.2026</td>
+              <td>25.12.2026</td>
+              <td>Tasdiqlangan</td>
+            </tr>
+            <tr>
+              <td>Hasan Karimov</td>
+              <td>102</td>
+              <td>24.12.2026</td>
+              <td>27.12.2026</td>
+              <td>Kutilmoqda</td>
+            </tr>
+            <tr>
+              <td>Madina Aliyeva</td>
+              <td>103</td>
+              <td>22.12.2026</td>
+              <td>24.12.2026</td>
+              <td>Yakunlangan</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-          <!-- Jami bronlar -->
-          <div class="stats-card">
-            <h3>Jami bronlar</h3>
-            <h2>86</h2>
-            <p>Barcha bronlar</p>
-          </div>
+      <!-- XONALAR -->
+      <section class="room-status" id="roomsSection">
+        <div class="room-header">
+          <h2>Xonalar holati</h2>
+          <button type="button" id="openRoomForm">+ Xona qo‘shish</button>
+        </div>
 
-          <!-- Jami daromad -->
-          <div class="stats-card">
-            <h3>Jami daromad</h3>
-            <h2>12,450,000</h2>
-            <p>So‘m</p>
-          </div>
-        </section>
-
-        <!-- 2.3. RECENT BOOKINGS: So'nggi bronlar jadvali -->
-        <section class="recent-bookings">
-          <h2>So‘nggi bronlar</h2>
-
-          <table>
-            <thead>
-              <tr>
-                <th>Mehmon</th>
-                <th>Xona</th>
-                <th>Kelish sanasi</th>
-                <th>Ketish sanasi</th>
-                <th>Holati</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>Ali Valiyev</td>
-                <td>101</td>
-                <td>23.12.2026</td>
-                <td>25.12.2026</td>
-                <td>Tasdiqlangan</td>
-              </tr>
-
-              <tr>
-                <td>Hasan Karimov</td>
-                <td>102</td>
-                <td>24.12.2026</td>
-                <td>27.12.2026</td>
-                <td>Kutilmoqda</td>
-              </tr>
-
-              <tr>
-                <td>Madina Aliyeva</td>
-                <td>103</td>
-                <td>22.12.2026</td>
-                <td>24.12.2026</td>
-                <td>Yakunlangan</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <!-- 2.4. ROOM STATUS: Xonalar bo'limi -->
-        <section class="room-status">
-          <!-- Xonalar sarlavhasi va qo'shish tugmasi -->
-          <div class="room-header">
-            <h2>Xonalar holati</h2>
-            <button type="button" id="openRoomForm">+ Xona qo‘shish</button>
-          </div>
-
-          <!-- 2.4.1. ADD ROOM: Yangi xona qo'shish formasi -->
-          <form id="roomForm" class="room-form" style="display: none">
-            <input
-              type="number"
-              id="roomNumber"
-              placeholder="Xona raqami"
-              required
-            />
-
-            <select id="roomType" required>
-              <option value="">Xona turini tanlang</option>
-              <option value="Standard">Standard</option>
-              <option value="Deluxe">Deluxe</option>
-              <option value="VIP">VIP</option>
-            </select>
-
-            <input
-              type="number"
-              id="roomPrice"
-              placeholder="Xona narxi"
-              required
-            />
-
-            <select id="roomStatus" required>
-              <option value="">Xona holatini tanlang</option>
-              <option value="Bo‘sh">Bo‘sh</option>
-              <option value="Band">Band</option>
-              <option value="Bron qilingan">Bron qilingan</option>
-              <option value="Tozalanmoqda">Tozalanmoqda</option>
-            </select>
-
-            <button type="submit">Saqlash</button>
-          </form>
-
-          <!-- 2.4.2. EDIT ROOM: Xonani tahrirlash formasi -->
-          <form id="editRoomForm">
-            <h3>Xonani tahrirlash</h3>
-
-            <!-- Xona raqamini o'zgartirish -->
-            <label for="editRoomNumber">Xona raqami</label>
-            <input type="number" id="editRoomNumber" required />
-
-            <!-- Xona turini o'zgartirish -->
-            <label for="editRoomType">Xona turi</label>
-            <select id="editRoomType" required>
-              <option value="Standard">Standard</option>
-              <option value="Deluxe">Deluxe</option>
-              <option value="VIP">VIP</option>
-            </select>
-
-            <!-- Xona narxini o'zgartirish -->
-            <label for="editRoomPrice">Narxi</label>
-            <input type="number" id="editRoomPrice" required />
-
-            <!-- Xona holatini o'zgartirish -->
-            <label for="editRoomStatus">Holati</label>
-            <select id="editRoomStatus" required>
-              <option value="Bo'sh">Bo'sh</option>
-              <option value="Band">Band</option>
-              <option value="Bron qilingan">Bron qilingan</option>
-              <option value="Tozalanmoqda">Tozalanmoqda</option>
-            </select>
-
-            <!-- Tahrirlangan ma'lumotlarni saqlash -->
-            <button type="submit">Saqlash</button>
-
-            <!-- Tahrirlashni bekor qilish -->
-            <button type="button" id="cancelEdit">Bekor qilish</button>
-          </form>
-
-          <!-- 2.4.3. ROOMS LIST: API orqali keladigan xonalar -->
-          <div id="roomsList"></div>
-        </section>
-
-        <!-- Mehmonlar bo'limi -->
-        <section class="guests-section">
-          <h2>Mehmonlar ro'yxati</h2>
-
-          <div class="guests-header">
-            <input
-              type="text"
-              id="guestSearch"
-              placeholder="Mehmonni qidirish..."
-            />
-            <button id="openGuestForm">+ Mehmon qo'shish</button>
-          </div>
-
-          <div id="guestsList"></div>
-
-          <form id="addGuests" class="room-form">
-          <input type="text" id="name" placeholder="Ism va familiyangizni kiriting" required>
-          <input type="number" id="phonenum" placeholder="+998 90 123 45 67" required>
-          <input type="email" id="email" placeholder="Emailingizga kiriting">
-          <span>Ro'yhatdan o'tgan sana</span>
-          <input type="date" id="registereddate">
-          <button type="submit">+ Mehmon qo'shish</button>
-          <button id="cancel" type="button">Bekor qilish</button>
-          </form>
-
-          <form id="editGuestForm">
-
-          <input type="text" id="editGuestName" placeholder="Ism va familiyangizni kiriting" required>
-          <input type="number" id="editGuestPhone" placeholder="+998 90 123 45 67" required>
-          <input type="email" id="editGuestEmail" placeholder="Emailingizga kiriting">
-          <span>Ro'yhatdan o'tgan sana</span>
-          <input type="date" id="editGuestDate">
+        <form id="roomForm" class="room-form" style="display:none">
+          <input type="number" id="roomNumber" placeholder="Xona raqami" required>
+          <select id="roomType" required>
+            <option value="">Xona turini tanlang</option>
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="VIP">VIP</option>
+          </select>
+          <input type="number" id="roomPrice" placeholder="Xona narxi" required>
+          <select id="roomStatus" required>
+            <option value="">Xona holatini tanlang</option>
+            <option value="Bo'sh">Bo'sh</option>
+            <option value="Band">Band</option>
+            <option value="Bron qilingan">Bron qilingan</option>
+            <option value="Tozalanmoqda">Tozalanmoqda</option>
+          </select>
           <button type="submit">Saqlash</button>
-          <button id="cancelEditGuest" type="button">Bekor qilish</button>
+          <button type="button" id="cancelRoom">Bekor qilish</button>
+        </form>
 
-          </form>
-        </section>
+        <form id="editRoomForm">
+          <h3>Xonani tahrirlash</h3>
+          <label for="editRoomNumber">Xona raqami</label>
+          <input type="number" id="editRoomNumber" required>
+          <label for="editRoomType">Xona turi</label>
+          <select id="editRoomType" required>
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="VIP">VIP</option>
+          </select>
+          <label for="editRoomPrice">Narxi</label>
+          <input type="number" id="editRoomPrice" required>
+          <label for="editRoomStatus">Holati</label>
+          <select id="editRoomStatus" required>
+            <option value="Bo'sh">Bo'sh</option>
+            <option value="Band">Band</option>
+            <option value="Bron qilingan">Bron qilingan</option>
+            <option value="Tozalanmoqda">Tozalanmoqda</option>
+          </select>
+          <button type="submit">Saqlash</button>
+          <button type="button" id="cancelEdit">Bekor qilish</button>
+        </form>
 
-       <section class="booking-section">
-  <h2>Bronlar ro'yxati</h2>
+        <div id="roomsList"></div>
+      </section>
 
-  <div class="booking-header">
-    <input
-      type="text"
-      id="bookingSearch"
-      placeholder="Bronni qidirish..."
-    />
+      <!-- MEHMONLAR -->
+      <section class="guests-section" id="guestsSection">
+        <h2>Mehmonlar ro'yxati</h2>
+        <div class="guests-header">
+          <input type="text" id="guestSearch" placeholder="Mehmonni qidirish...">
+          <button type="button" id="openGuestForm">+ Mehmon qo'shish</button>
+        </div>
 
-    <button id="openBookingForm">+ Bron qo'shish</button>
+        <div id="guestsList"></div>
+
+        <form id="addGuests" class="room-form">
+          <input type="text" id="name" placeholder="Ism va familiya" required>
+          <input type="text" id="phonenum" placeholder="+998 90 123 45 67" required>
+          <input type="email" id="email" placeholder="Email">
+          <label for="registereddate">Ro'yxatdan o'tgan sana</label>
+          <input type="date" id="registereddate" required>
+          <button type="submit">Mehmon qo'shish</button>
+          <button type="button" id="cancel">Bekor qilish</button>
+        </form>
+
+        <form id="editGuestForm">
+          <input type="text" id="editGuestName" placeholder="Ism va familiya" required>
+          <input type="text" id="editGuestPhone" placeholder="Telefon raqami" required>
+          <input type="email" id="editGuestEmail" placeholder="Email">
+          <label for="editGuestDate">Ro'yxatdan o'tgan sana</label>
+          <input type="date" id="editGuestDate" required>
+          <button type="submit">Saqlash</button>
+          <button type="button" id="cancelEditGuest">Bekor qilish</button>
+        </form>
+      </section>
+
+      <!-- BRONLAR -->
+      <section class="booking-section" id="bookingsSection">
+        <h2>Bronlar ro'yxati</h2>
+        <div class="booking-header">
+          <input type="text" id="bookingSearch" placeholder="Bronni qidirish...">
+          <button type="button" id="openBookingForm">+ Bron qo'shish</button>
+        </div>
+
+        <div id="bookingsList"></div>
+
+        <form id="bookingForm">
+          <input type="text" id="bookingGuest" placeholder="Mehmon ismi" required>
+          <input type="number" id="bookingRoom" placeholder="Xona raqami" required>
+          <label for="checkIn">Kelish sanasi</label>
+          <input type="date" id="checkIn" required>
+          <label for="checkOut">Ketish sanasi</label>
+          <input type="date" id="checkOut" required>
+          <select id="bookingStatus" required>
+            <option value="Kutilmoqda">Kutilmoqda</option>
+            <option value="Tasdiqlangan">Tasdiqlangan</option>
+            <option value="Bekor qilingan">Bekor qilingan</option>
+          </select>
+          <button type="submit">Bron qo'shish</button>
+          <button type="button" id="cancelBooking">Bekor qilish</button>
+        </form>
+
+        <form id="editBookingForm">
+          <h3>Bronni tahrirlash</h3>
+          <input type="text" id="editBookingGuest" placeholder="Mehmon ismi" required>
+          <input type="number" id="editBookingRoom" placeholder="Xona raqami" required>
+          <label for="editCheckIn">Kelish sanasi</label>
+          <input type="date" id="editCheckIn" required>
+          <label for="editCheckOut">Ketish sanasi</label>
+          <input type="date" id="editCheckOut" required>
+          <select id="editBookingStatus" required>
+            <option value="Kutilmoqda">Kutilmoqda</option>
+            <option value="Tasdiqlangan">Tasdiqlangan</option>
+            <option value="Bekor qilingan">Bekor qilingan</option>
+          </select>
+          <button type="submit">Saqlash</button>
+          <button type="button" id="cancelEditBooking">Bekor qilish</button>
+        </form>
+      </section>
+
+      <!-- TO'LOVLAR -->
+      <section class="payment-section" id="paymentsSection">
+        <h2>To'lovlar</h2>
+        <div class="payment-header">
+          <input type="text" id="paymentSearch" placeholder="To'lovlarni qidirish...">
+          <button type="button" id="openPaymentForm">+ To'lov qo'shish</button>
+        </div>
+
+        <div class="payment-stats">
+          <div>
+            <h3>Jami to'lovlar</h3>
+            <p id="totalPayments">0</p>
+          </div>
+          <div>
+            <h3>Jami tushum</h3>
+            <p id="totalIncome">0 so'm</p>
+          </div>
+        </div>
+
+        <div id="paymentsList"></div>
+
+        <form id="paymentForm">
+          <input type="text" id="paymentGuest" placeholder="Mehmon ismi" required>
+          <input type="number" id="paymentRoom" placeholder="Xona raqami" required>
+          <input type="number" id="paymentAmount" placeholder="To'lov summasi" required>
+          <select id="paymentMethod" required>
+            <option value="Naqd">Naqd</option>
+            <option value="Karta">Karta</option>
+          </select>
+          <input type="date" id="paymentDate" required>
+          <select id="paymentStatus" required>
+            <option value="To'landi">To'landi</option>
+            <option value="Kutilmoqda">Kutilmoqda</option>
+          </select>
+          <button type="submit">Saqlash</button>
+          <button type="button" id="cancelPayment">Bekor qilish</button>
+        </form>
+
+        <form id="editPaymentForm">
+          <h3>To'lovni tahrirlash</h3>
+          <input type="text" id="editPaymentGuest" placeholder="Mehmon ismi" required>
+          <input type="number" id="editPaymentRoom" placeholder="Xona raqami" required>
+          <input type="number" id="editPaymentAmount" placeholder="To'lov summasi" required>
+          <select id="editPaymentMethod" required>
+            <option value="Naqd">Naqd</option>
+            <option value="Karta">Karta</option>
+          </select>
+          <input type="date" id="editPaymentDate" required>
+          <select id="editPaymentStatus" required>
+            <option value="To'landi">To'landi</option>
+            <option value="Kutilmoqda">Kutilmoqda</option>
+          </select>
+          <button type="submit">Saqlash</button>
+          <button type="button" id="cancelEditPayment">Bekor qilish</button>
+        </form>
+      </section>
+    </main>
   </div>
 
-  <div id="bookingsList"></div>
-
-  <form id="bookingForm" class="room-form">
-    <input
-      type="text"
-      id="bookingGuest"
-      placeholder="Mehmon ismini kiriting"
-      required
-    />
-
-    <input
-      type="number"
-      id="bookingRoom"
-      placeholder="Xona raqami"
-      required
-    />
-
-    <label for="checkIn">Kelish sanasi</label>
-    <input type="date" id="checkIn" required />
-
-    <label for="checkOut">Ketish sanasi</label>
-    <input type="date" id="checkOut" required />
-
-    <select id="bookingStatus" required>
-      <option value="Kutilmoqda">Kutilmoqda</option>
-      <option value="Tasdiqlangan">Tasdiqlangan</option>
-      <option value="Bekor qilingan">Bekor qilingan</option>
-    </select>
-
-    <button type="submit">Bron qo'shish</button>
-    <button type="button" id="cancelBooking">Bekor qilish</button>
-  </form>
-
-  <form id="editBookingForm" class="room-form">
-  <h3>Bronni tahrirlash</h3>
-
-  <input
-    type="text"
-    id="editBookingGuest"
-    placeholder="Mehmon ismi"
-    required
-  />
-
-  <input
-    type="number"
-    id="editBookingRoom"
-    placeholder="Xona raqami"
-    required
-  />
-
-  <label for="editCheckIn">Kelish sanasi</label>
-  <input type="date" id="editCheckIn" required />
-
-  <label for="editCheckOut">Ketish sanasi</label>
-  <input type="date" id="editCheckOut" required />
-
-  <select id="editBookingStatus" required>
-    <option value="Kutilmoqda">Kutilmoqda</option>
-    <option value="Tasdiqlangan">Tasdiqlangan</option>
-    <option value="Bekor qilingan">Bekor qilingan</option>
-  </select>
-
-  <button type="submit">Saqlash</button>
-  <button type="button" id="cancelEditBooking">Bekor qilish</button>
-</form>
-</section>
-
-
-<section class="payment-section">
-  <h2>To'lovlar</h2>
-
-  <div class="payment-header">
-    <input
-      type="text"
-      id="paymentSearch"
-      placeholder="To'lovlarni qidirish..."
-    />
-
-    <button id="openPaymentForm">
-      + To'lov qo'shish
-    </button>
-  </div>
-
-  <div class="payment-stats">
-    <div>
-      <h3>Jami to'lovlar</h3>
-      <p id="totalPayments">0</p>
-    </div>
-
-    <div>
-      <h3>Jami tushum</h3>
-      <p id="totalIncome">0 so'm</p>
-    </div>
-  </div>
-
-  <div id="paymentsList"></div>
-
-  <form id="paymentForm">
-    <input type="text" id="paymentGuest" placeholder="Mehmon ismi" required />
-
-    <input type="number" id="paymentRoom" placeholder="Xona raqami" required />
-
-    <input type="number" id="paymentAmount" placeholder="To'lov summasi" required />
-
-    <select id="paymentMethod" required>
-      <option value="Naqd">Naqd</option>
-      <option value="Karta">Karta</option>
-    </select>
-
-    <input type="date" id="paymentDate" required />
-
-    <select id="paymentStatus" required>
-      <option value="To'landi">To'landi</option>
-      <option value="Kutilmoqda">Kutilmoqda</option>
-    </select>
-
-    <button type="submit">Saqlash</button>
-    <button type="button" id="cancelPayment">Bekor qilish</button>
-  </form>
-</section>
-
-      </main>
-    </div>
-
-    <script src="./script.js"></script>
-  </body>
+  <script src="./script.js"></script>
+</body>
 </html>

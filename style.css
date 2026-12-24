@@ -1011,3 +1011,107 @@ body {
     padding: 18px;
   }
 }
+
+#editPaymentForm button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#editPaymentForm button[type="submit"] {
+  background: #7c3aed;
+}
+
+#editPaymentForm button[type="submit"]:hover {
+  background: #6d28d9;
+}
+
+#cancelEditPayment {
+  background: #475569;
+}
+
+#cancelEditPayment:hover {
+  background: #334155;
+}
+
+.edit-payment,
+.delete-payment {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 12px;
+  margin-right: 8px;
+}
+
+.edit-payment {
+  background: #7c3aed;
+}
+
+.edit-payment:hover {
+  background: #6d28d9;
+  transform: translateY(-2px);
+}
+
+.delete-payment {
+  background: #dc2626;
+}
+
+.delete-payment:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+#editPaymentForm {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+#editPaymentForm input,
+#editPaymentForm select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f1f5f9;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#editPaymentForm input:focus,
+#editPaymentForm select:focus {
+  border-color: #7c3aed;
+}
+
+#editPaymentForm button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#editPaymentForm button[type="submit"] {
+  background: #7c3aed;
+}
+
+#editPaymentForm button[type="button"] {
+  background: #475569;
+}

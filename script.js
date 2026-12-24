@@ -1,19 +1,20 @@
+
 /* 1. HTML ELEMENTLARINI TANLASH */
 
 // Xonalar
-let roomsList = document.querySelector("#roomsList");
+let roomsList = document.getElementById("roomsList");
 let totalRooms = document.getElementById("totalRooms");
 let searchContent = document.getElementById("search");
 
 let openRoomForm = document.getElementById("openRoomForm");
 let roomForm = document.getElementById("roomForm");
+let cancelRoom = document.getElementById("cancelRoom");
 
 let roomNumber = document.getElementById("roomNumber");
 let roomType = document.getElementById("roomType");
 let roomPrice = document.getElementById("roomPrice");
 let roomStatus = document.getElementById("roomStatus");
 
-// Xona tahrirlash
 let editRoomForm = document.getElementById("editRoomForm");
 let editRoomNumber = document.getElementById("editRoomNumber");
 let editRoomType = document.getElementById("editRoomType");
@@ -24,55 +25,52 @@ let cancelEdit = document.getElementById("cancelEdit");
 let editingRoomId = null;
 
 // Mehmonlar
-let guestList = document.querySelector("#guestsList");
-let guestSearch = document.querySelector("#guestSearch");
-let openGuestForm = document.querySelector("#openGuestForm");
+let guestList = document.getElementById("guestsList");
+let guestSearch = document.getElementById("guestSearch");
+let openGuestForm = document.getElementById("openGuestForm");
 
-let addGuests = document.querySelector("#addGuests");
-let guestName = document.querySelector("#name");
-let guestPhone = document.querySelector("#phonenum");
-let guestEmail = document.querySelector("#email");
-let guestRegisteredDate = document.querySelector("#registereddate");
-let cancelGuest = document.querySelector("#cancel");
+let addGuests = document.getElementById("addGuests");
+let guestName = document.getElementById("name");
+let guestPhone = document.getElementById("phonenum");
+let guestEmail = document.getElementById("email");
+let guestRegisteredDate = document.getElementById("registereddate");
+let cancelGuest = document.getElementById("cancel");
 
-// Mehmon tahrirlash
-let editGuestForm = document.querySelector("#editGuestForm");
-let editGuestName = document.querySelector("#editGuestName");
-let editGuestPhone = document.querySelector("#editGuestPhone");
-let editGuestEmail = document.querySelector("#editGuestEmail");
-let editGuestDate = document.querySelector("#editGuestDate");
-let cancelEditGuest = document.querySelector("#cancelEditGuest");
+let editGuestForm = document.getElementById("editGuestForm");
+let editGuestName = document.getElementById("editGuestName");
+let editGuestPhone = document.getElementById("editGuestPhone");
+let editGuestEmail = document.getElementById("editGuestEmail");
+let editGuestDate = document.getElementById("editGuestDate");
+let cancelEditGuest = document.getElementById("cancelEditGuest");
 
 let editGuestId = null;
 
 // Bronlar
-let bookingsList = document.querySelector("#bookingsList");
-let bookingSearch = document.querySelector("#bookingSearch");
-let openBookingForm = document.querySelector("#openBookingForm");
-let bookingForm = document.querySelector("#bookingForm");
+let bookingsList = document.getElementById("bookingsList");
+let bookingSearch = document.getElementById("bookingSearch");
+let openBookingForm = document.getElementById("openBookingForm");
+let bookingForm = document.getElementById("bookingForm");
 
-let bookingGuest = document.querySelector("#bookingGuest");
-let bookingRoom = document.querySelector("#bookingRoom");
-let checkIn = document.querySelector("#checkIn");
-let checkOut = document.querySelector("#checkOut");
-let bookingStatus = document.querySelector("#bookingStatus");
-let cancelBooking = document.querySelector("#cancelBooking");
+let bookingGuest = document.getElementById("bookingGuest");
+let bookingRoom = document.getElementById("bookingRoom");
+let checkIn = document.getElementById("checkIn");
+let checkOut = document.getElementById("checkOut");
+let bookingStatus = document.getElementById("bookingStatus");
+let cancelBooking = document.getElementById("cancelBooking");
 
-// edit bron
-let editBookingForm = document.querySelector("#editBookingForm");
-let editBookingGuest = document.querySelector("#editBookingGuest");
-let editBookingRoom = document.querySelector("#editBookingRoom");
-let editCheckIn = document.querySelector("#editCheckIn");
-let editCheckOut = document.querySelector("#editCheckOut");
-let editBookingStatus = document.querySelector("#editBookingStatus");
-let cancelEditBooking = document.querySelector("#cancelEditBooking");
+let editBookingForm = document.getElementById("editBookingForm");
+let editBookingGuest = document.getElementById("editBookingGuest");
+let editBookingRoom = document.getElementById("editBookingRoom");
+let editCheckIn = document.getElementById("editCheckIn");
+let editCheckOut = document.getElementById("editCheckOut");
+let editBookingStatus = document.getElementById("editBookingStatus");
+let cancelEditBooking = document.getElementById("cancelEditBooking");
 
 let editBookingId = null;
 
-// Payments
+// To'lovlar
 let paymentsList = document.getElementById("paymentsList");
 let paymentSearch = document.getElementById("paymentSearch");
-
 let totalPayments = document.getElementById("totalPayments");
 let totalIncome = document.getElementById("totalIncome");
 
@@ -85,8 +83,19 @@ let paymentAmount = document.getElementById("paymentAmount");
 let paymentMethod = document.getElementById("paymentMethod");
 let paymentDate = document.getElementById("paymentDate");
 let paymentStatus = document.getElementById("paymentStatus");
-
 let cancelPayment = document.getElementById("cancelPayment");
+
+let editPaymentForm = document.getElementById("editPaymentForm");
+let editPaymentGuest = document.getElementById("editPaymentGuest");
+let editPaymentRoom = document.getElementById("editPaymentRoom");
+let editPaymentAmount = document.getElementById("editPaymentAmount");
+let editPaymentMethod = document.getElementById("editPaymentMethod");
+let editPaymentDate = document.getElementById("editPaymentDate");
+let editPaymentStatus = document.getElementById("editPaymentStatus");
+let cancelEditPayment = document.getElementById("cancelEditPayment");
+
+let editingPaymentId = null;
+
 
 /* 2. API MANZILLARI */
 
@@ -95,8 +104,10 @@ let guestsAPI = "https://6b2b7d40a06f6c5a277f0396.mockapi.io/guests";
 let bookingsAPI = "https://6b2cce8c8ba0cd654a3f4f96.mockapi.io/bookings";
 let paymentsAPI = "https://6b2cce8c8ba0cd654a3f4f96.mockapi.io/payments";
 
-/* 3. XONALARNI OLISH */
 
+/* 3. XONALAR */
+
+// Xonalarni olish
 async function getRooms() {
   try {
     let res = await fetch(API);
@@ -104,116 +115,82 @@ async function getRooms() {
 
     totalRooms.textContent = data.length;
 
-    renderRooms(data);
-  } catch (err) {
-    console.log(err.message);
-  }
-}
-
-/* 4. XONALARNI EKRANGA CHIQARISH */
-
-function renderRooms(rooms) {
-  roomsList.innerHTML = "";
-
-  rooms.forEach((item) => {
-    let room_status = document.createElement("div");
-    room_status.classList.add("room-card");
-
-    room_status.innerHTML = `
-      <h3>${item.roomNumber}</h3>
-      <p>Xona turi: ${item.type}</p>
-      <p>Narxi: ${item.price.toLocaleString()} so'm</p>
-      <p>Holati: ${item.status}</p>
-      <button class="deleteRoom">O'chirish</button>
-      <button class="editRoom">Tahrirlash</button>
-    `;
-
-    // DELETE
-    let deleteBtn = room_status.querySelector(".deleteRoom");
-
-    deleteBtn.addEventListener("click", async () => {
-      try {
-        await fetch(API + "/" + item.id, {
-          method: "DELETE",
-        });
-
-        await getRooms();
-      } catch (err) {
-        console.log(err.message);
-      }
-    });
-
-    // EDIT
-    let editBtn = room_status.querySelector(".editRoom");
-
-    editBtn.addEventListener("click", () => {
-      editRoomForm.style.display = "block";
-
-      editRoomNumber.value = item.roomNumber;
-      editRoomType.value = item.type;
-      editRoomPrice.value = item.price;
-      editRoomStatus.value = item.status;
-
-      editingRoomId = item.id;
-    });
-
-    roomsList.append(room_status);
-  });
-}
-
-/* 5. XONALARNI QIDIRISH */
-
-searchContent.addEventListener("input", async () => {
-  try {
-    let res = await fetch(API);
-    let data = await res.json();
-
-    let searchValue = searchContent.value.trim();
+    let searchValue = searchContent.value.trim().toLowerCase();
 
     let filteredRooms = data.filter((item) => {
       return String(item.roomNumber).includes(searchValue);
     });
 
     renderRooms(filteredRooms);
-  } catch (err) {
-    console.log(err.message);
+  } catch (error) {
+    console.log(error.message);
   }
-});
+}
 
-/* 6. XONANI TAHRIRLASH */
+// Xonalarni chiqarish
+function renderRooms(rooms) {
+  roomsList.innerHTML = "";
 
-editRoomForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  rooms.forEach((item) => {
+    let roomCard = document.createElement("div");
+    roomCard.classList.add("room-card");
 
-  let updatedRoom = {
-    roomNumber: Number(editRoomNumber.value),
-    type: editRoomType.value,
-    price: Number(editRoomPrice.value),
-    status: editRoomStatus.value,
-  };
+    roomCard.innerHTML = `
+      <h3>${item.roomNumber}</h3>
+      <p>Xona turi: ${item.type}</p>
+      <p>Narxi: ${Number(item.price).toLocaleString("uz-UZ")} so'm</p>
+      <p>Holati: ${item.status}</p>
+      <button class="deleteRoom">O'chirish</button>
+      <button class="editRoom">Tahrirlash</button>
+    `;
 
-  try {
-    await fetch(API + "/" + editingRoomId, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(updatedRoom),
+    let deleteBtn = roomCard.querySelector(".deleteRoom");
+
+    deleteBtn.addEventListener("click", async () => {
+      try {
+        await fetch(API + "/" + item.id, {
+          method: "DELETE"
+        });
+
+        await getRooms();
+      } catch (error) {
+        console.log(error.message);
+      }
     });
 
-    editRoomForm.style.display = "none";
-    await getRooms();
-  } catch (err) {
-    console.log(err.message);
-  }
+    let editBtn = roomCard.querySelector(".editRoom");
+
+    editBtn.addEventListener("click", () => {
+      editRoomNumber.value = item.roomNumber;
+      editRoomType.value = item.type;
+      editRoomPrice.value = item.price;
+      editRoomStatus.value = item.status;
+
+      editingRoomId = item.id;
+      editRoomForm.style.display = "block";
+    });
+
+    roomsList.append(roomCard);
+  });
+}
+
+// Xona qidirish
+searchContent.addEventListener("input", () => {
+  getRooms();
 });
 
-cancelEdit.addEventListener("click", () => {
-  editRoomForm.style.display = "none";
+// Xona qo'shish formasini ochish
+openRoomForm.addEventListener("click", () => {
+  roomForm.style.display = "flex";
 });
 
-/* 7. XONA QO'SHISH */
+// Xona qo'shishni bekor qilish
+cancelRoom.addEventListener("click", () => {
+  roomForm.reset();
+  roomForm.style.display = "none";
+});
 
+// Xona qo'shish
 roomForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -221,97 +198,77 @@ roomForm.addEventListener("submit", async (e) => {
     roomNumber: Number(roomNumber.value),
     type: roomType.value,
     price: Number(roomPrice.value),
-    status: roomStatus.value,
+    status: roomStatus.value
   };
 
   try {
-    await fetch(API, {
+    let res = await fetch(API, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(newRoom),
+      body: JSON.stringify(newRoom)
     });
 
-    await getRooms();
+    if (!res.ok) {
+      throw new Error("Xona qo'shilmadi");
+    }
 
     roomForm.reset();
     roomForm.style.display = "none";
-  } catch (err) {
-    console.log(err.message);
+
+    await getRooms();
+  } catch (error) {
+    console.log(error.message);
   }
 });
 
-openRoomForm.addEventListener("click", () => {
-  roomForm.style.display = roomForm.style.display === "none" ? "block" : "none";
-});
+// Xonani tahrirlash
+editRoomForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-/* 8. MEHMONLARNI OLISH */
+  let updatedRoom = {
+    roomNumber: Number(editRoomNumber.value),
+    type: editRoomType.value,
+    price: Number(editRoomPrice.value),
+    status: editRoomStatus.value
+  };
 
-async function getGuests() {
   try {
-    let res = await fetch(guestsAPI);
-    let data = await res.json();
+    let res = await fetch(API + "/" + editingRoomId, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(updatedRoom)
+    });
 
-    renderGuests(data);
-  } catch (err) {
-    console.log(err.message);
+    if (!res.ok) {
+      throw new Error("Xona tahrirlanmadi");
+    }
+
+    editRoomForm.reset();
+    editRoomForm.style.display = "none";
+    editingRoomId = null;
+
+    await getRooms();
+  } catch (error) {
+    console.log(error.message);
   }
-}
+});
 
-/* 9. MEHMONLARNI EKRANGA CHIQARISH */
+// Xona tahrirlashni bekor qilish
+cancelEdit.addEventListener("click", () => {
+  editRoomForm.reset();
+  editRoomForm.style.display = "none";
+  editingRoomId = null;
+});
 
-function renderGuests(guests) {
-  guestList.innerHTML = "";
 
-  guests.forEach((item) => {
-    let guestCard = document.createElement("div");
-    guestCard.classList.add("guest-card");
+/* 4. MEHMONLAR */
 
-    guestCard.innerHTML = `
-      <h3>${item.name}</h3>
-      <p><strong>Telefon:</strong> ${item.phone}</p>
-      <p><strong>Email:</strong> ${item.email}</p>
-      <p><strong>Ro'yxatdan o'tgan sana:</strong> ${item.registeredDate}</p>
-      <button class="deleteGuest">O'chirish</button>
-      <button class="editGuest">Tahrirlash</button>
-    `;
-
-    // EDIT
-    let editGuestBtn = guestCard.querySelector(".editGuest");
-
-    editGuestBtn.addEventListener("click", () => {
-      editGuestName.value = item.name;
-      editGuestPhone.value = item.phone;
-      editGuestEmail.value = item.email;
-      editGuestDate.value = item.registeredDate;
-
-      editGuestId = item.id;
-      editGuestForm.style.display = "block";
-    });
-
-    // DELETE
-    let deleteGuestBtn = guestCard.querySelector(".deleteGuest");
-
-    deleteGuestBtn.addEventListener("click", async () => {
-      try {
-        await fetch(guestsAPI + "/" + item.id, {
-          method: "DELETE",
-        });
-
-        await getGuests();
-      } catch (err) {
-        console.log(err.message);
-      }
-    });
-
-    guestList.append(guestCard);
-  });
-}
-
-/* 10. MEHMON QIDIRISH */
-
-guestSearch.addEventListener("input", async () => {
+// Mehmonlarni olish
+async function getGuests() {
   try {
     let res = await fetch(guestsAPI);
     let data = await res.json();
@@ -326,21 +283,75 @@ guestSearch.addEventListener("input", async () => {
     });
 
     renderGuests(filteredGuests);
-  } catch (err) {
-    console.log(err.message);
+  } catch (error) {
+    console.log(error.message);
   }
+}
+
+// Mehmonlarni chiqarish
+function renderGuests(guests) {
+  guestList.innerHTML = "";
+
+  guests.forEach((item) => {
+    let guestCard = document.createElement("div");
+    guestCard.classList.add("guest-card");
+
+    guestCard.innerHTML = `
+      <h3>${item.name}</h3>
+      <p><strong>Telefon:</strong> ${item.phone}</p>
+      <p><strong>Email:</strong> ${item.email || "-"}</p>
+      <p><strong>Ro'yxatdan o'tgan sana:</strong> ${item.registeredDate}</p>
+      <button class="deleteGuest">O'chirish</button>
+      <button class="editGuest">Tahrirlash</button>
+    `;
+
+    let editBtn = guestCard.querySelector(".editGuest");
+
+    editBtn.addEventListener("click", () => {
+      editGuestName.value = item.name;
+      editGuestPhone.value = item.phone;
+      editGuestEmail.value = item.email;
+      editGuestDate.value = item.registeredDate;
+
+      editGuestId = item.id;
+      editGuestForm.style.display = "block";
+    });
+
+    let deleteBtn = guestCard.querySelector(".deleteGuest");
+
+    deleteBtn.addEventListener("click", async () => {
+      try {
+        await fetch(guestsAPI + "/" + item.id, {
+          method: "DELETE"
+        });
+
+        await getGuests();
+      } catch (error) {
+        console.log(error.message);
+      }
+    });
+
+    guestList.append(guestCard);
+  });
+}
+
+// Mehmon qidirish
+guestSearch.addEventListener("input", () => {
+  getGuests();
 });
 
-/* 11. MEHMON QO'SHISH FORMASI */
-
+// Mehmon qo'shish formasini ochish
 openGuestForm.addEventListener("click", () => {
   addGuests.style.display = "flex";
 });
 
+// Mehmon qo'shishni bekor qilish
 cancelGuest.addEventListener("click", () => {
+  addGuests.reset();
   addGuests.style.display = "none";
 });
 
+// Mehmon qo'shish
 addGuests.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -348,29 +359,32 @@ addGuests.addEventListener("submit", async (e) => {
     name: guestName.value,
     phone: guestPhone.value,
     email: guestEmail.value,
-    registeredDate: guestRegisteredDate.value,
+    registeredDate: guestRegisteredDate.value
   };
 
   try {
-    await fetch(guestsAPI, {
+    let res = await fetch(guestsAPI, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(newGuest),
+      body: JSON.stringify(newGuest)
     });
 
-    await getGuests();
+    if (!res.ok) {
+      throw new Error("Mehmon qo'shilmadi");
+    }
 
     addGuests.reset();
     addGuests.style.display = "none";
-  } catch (err) {
-    console.log(err.message);
+
+    await getGuests();
+  } catch (error) {
+    console.log(error.message);
   }
 });
 
-/* 12. MEHMONNI TAHRIRLASH */
-
+// Mehmonni tahrirlash
 editGuestForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -378,43 +392,64 @@ editGuestForm.addEventListener("submit", async (e) => {
     name: editGuestName.value,
     phone: editGuestPhone.value,
     email: editGuestEmail.value,
-    registeredDate: editGuestDate.value,
+    registeredDate: editGuestDate.value
   };
 
   try {
-    await fetch(guestsAPI + "/" + editGuestId, {
+    let res = await fetch(guestsAPI + "/" + editGuestId, {
       method: "PUT",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(updatedGuest),
+      body: JSON.stringify(updatedGuest)
     });
 
-    await getGuests();
+    if (!res.ok) {
+      throw new Error("Mehmon tahrirlanmadi");
+    }
 
     editGuestForm.reset();
     editGuestForm.style.display = "none";
     editGuestId = null;
-  } catch (err) {
-    console.log(err.message);
+
+    await getGuests();
+  } catch (error) {
+    console.log(error.message);
   }
 });
 
-/* 13. MEHMON TAHRIRLASHNI BEKOR QILISH */
-
+// Mehmon tahrirlashni bekor qilish
 cancelEditGuest.addEventListener("click", () => {
-  editGuestForm.style.display = "none";
   editGuestForm.reset();
+  editGuestForm.style.display = "none";
   editGuestId = null;
 });
 
-/* 14. ISHGA TUSHIRISH */
 
-getRooms();
-getGuests();
+/* 5. BRONLAR */
 
-// Bronlar
+// Bronlarni olish
+async function getBookings() {
+  try {
+    let res = await fetch(bookingsAPI);
+    let data = await res.json();
 
+    let searchValue = bookingSearch.value.trim().toLowerCase();
+
+    let filteredBookings = data.filter((item) => {
+      return (
+        item.guestName.toLowerCase().includes(searchValue) ||
+        String(item.roomNumber).includes(searchValue)
+      );
+    });
+
+    renderBookings(filteredBookings);
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+// Bronlarni chiqarish
 function renderBookings(data) {
   bookingsList.innerHTML = "";
 
@@ -436,51 +471,21 @@ function renderBookings(data) {
   });
 }
 
-// Barcha bronlarni olish
-async function getBookings() {
-  try {
-    let res = await fetch(bookingsAPI);
-    let data = await res.json();
-
-    renderBookings(data);
-  } catch (err) {
-    console.log(err.message);
-  }
-}
-
-getBookings();
-
-// SEARCH
-bookingSearch.addEventListener("input", async () => {
-  let searchValue = bookingSearch.value.toLowerCase().trim();
-
-  try {
-    let res = await fetch(bookingsAPI);
-    let data = await res.json();
-
-    let filteredBookings = data.filter((item) => {
-      return (
-        item.guestName.toLowerCase().includes(searchValue) ||
-        String(item.roomNumber).includes(searchValue)
-      );
-    });
-
-    renderBookings(filteredBookings);
-  } catch (err) {
-    console.log(err.message);
-  }
+// Bron qidirish
+bookingSearch.addEventListener("input", () => {
+  getBookings();
 });
 
 // Bron qo'shish formasini ochish
 openBookingForm.addEventListener("click", () => {
-  bookingForm.style.display = "flex";
   bookingForm.reset();
+  bookingForm.style.display = "flex";
 });
 
 // Bron qo'shishni bekor qilish
 cancelBooking.addEventListener("click", () => {
-  bookingForm.style.display = "none";
   bookingForm.reset();
+  bookingForm.style.display = "none";
 });
 
 // Bron qo'shish
@@ -492,35 +497,45 @@ bookingForm.addEventListener("submit", async (e) => {
     roomNumber: Number(bookingRoom.value),
     checkIn: checkIn.value,
     checkOut: checkOut.value,
-    status: bookingStatus.value,
+    status: bookingStatus.value
   };
 
   try {
-    await fetch(bookingsAPI, {
+    let res = await fetch(bookingsAPI, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newBooking),
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(newBooking)
     });
 
-    await getBookings();
+    if (!res.ok) {
+      throw new Error("Bron qo'shilmadi");
+    }
 
     bookingForm.reset();
     bookingForm.style.display = "none";
+
+    await getBookings();
   } catch (error) {
     console.log(error.message);
   }
 });
 
-// Bronni o'chirish va tahrirlash
+// Bronlarni o'chirish va tahrirlash
 bookingsList.addEventListener("click", async (e) => {
+  let id = e.target.dataset.id;
+
   // DELETE
   if (e.target.classList.contains("delete-booking")) {
-    let id = e.target.dataset.id;
-
     try {
-      await fetch(bookingsAPI + "/" + id, {
-        method: "DELETE",
+      let res = await fetch(bookingsAPI + "/" + id, {
+        method: "DELETE"
       });
+
+      if (!res.ok) {
+        throw new Error("Bron o'chirilmadi");
+      }
 
       await getBookings();
     } catch (error) {
@@ -530,10 +545,8 @@ bookingsList.addEventListener("click", async (e) => {
 
   // EDIT
   if (e.target.classList.contains("edit-booking")) {
-    let editId = e.target.dataset.id;
-
     try {
-      let res = await fetch(bookingsAPI + "/" + editId);
+      let res = await fetch(bookingsAPI + "/" + id);
       let data = await res.json();
 
       editBookingId = data.id;
@@ -544,14 +557,15 @@ bookingsList.addEventListener("click", async (e) => {
       editCheckOut.value = data.checkOut;
       editBookingStatus.value = data.status;
 
-      editBookingForm.style.display = "block";
-    } catch (err) {
-      console.log(err.message);
+      bookingForm.style.display = "none";
+      editBookingForm.style.display = "flex";
+    } catch (error) {
+      console.log(error.message);
     }
   }
 });
 
-// PUT - bronni tahrirlash
+// Bronni tahrirlash
 editBookingForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -560,88 +574,121 @@ editBookingForm.addEventListener("submit", async (e) => {
     roomNumber: Number(editBookingRoom.value),
     checkIn: editCheckIn.value,
     checkOut: editCheckOut.value,
-    status: editBookingStatus.value,
+    status: editBookingStatus.value
   };
 
   try {
-    await fetch(bookingsAPI + "/" + editBookingId, {
+    let res = await fetch(bookingsAPI + "/" + editBookingId, {
       method: "PUT",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(updatedBooking),
+      body: JSON.stringify(updatedBooking)
     });
 
-    await getBookings();
+    if (!res.ok) {
+      throw new Error("Bron tahrirlanmadi");
+    }
 
     editBookingForm.reset();
     editBookingForm.style.display = "none";
     editBookingId = null;
-  } catch (err) {
-    console.log(err.message);
+
+    await getBookings();
+  } catch (error) {
+    console.log(error.message);
   }
 });
 
-// Tahrirlashni bekor qilish
+// Bron tahrirlashni bekor qilish
 cancelEditBooking.addEventListener("click", () => {
   editBookingForm.reset();
   editBookingForm.style.display = "none";
   editBookingId = null;
 });
 
-// To'lovlar
 
+/* 6. TO'LOVLAR */
+
+// To'lovlarni olish
 async function getPayments() {
   try {
     let res = await fetch(paymentsAPI);
     let data = await res.json();
 
-    paymentsList.innerHTML = "";
     totalPayments.textContent = data.length;
+
     let income = data.reduce((total, item) => {
       if (item.status === "To'landi") {
         return total + Number(item.amount);
-      } else {
-        return total;
       }
+
+      return total;
     }, 0);
 
     totalIncome.textContent = income.toLocaleString("uz-UZ") + " so'm";
 
-    data.forEach((item, index) => {
-      let paymentCard = document.createElement("div");
-      paymentCard.classList.add("payment-card");
-      paymentCard.innerHTML = `
-  <h3>${item.guestName}</h3>
-  <p><strong>Xona:</strong> ${item.roomNumber}</p>
-  <p><strong>Summa:</strong> ${item.amount.toLocaleString("uz-UZ")} so'm</p>
-  <p><strong>To'lov usuli:</strong> ${item.paymentMethod}</p>
-  <p><strong>Sana:</strong> ${item.date}</p>
-  <p><strong>Holat:</strong> ${item.status}</p>
-`;
+    let searchValue = paymentSearch.value.trim().toLowerCase();
 
-      paymentsList.append(paymentCard);
+    let filteredPayments = data.filter((item) => {
+      return (
+        item.guestName.toLowerCase().includes(searchValue) ||
+        String(item.roomNumber).includes(searchValue)
+      );
     });
+
+    renderPayments(filteredPayments);
   } catch (error) {
     console.log(error.message);
   }
-  getPayments();
 }
 
+// To'lovlarni chiqarish
+function renderPayments(data) {
+  paymentsList.innerHTML = "";
 
-openPaymentForm.addEventListener("click",  () =>{
- 
-  paymentForm.style.display = "flex"
+  data.forEach((item) => {
+    let paymentCard = document.createElement("div");
+    paymentCard.classList.add("payment-card");
 
-})
+    paymentCard.innerHTML = `
+      <h3>${item.guestName}</h3>
+      <p><strong>Xona:</strong> ${item.roomNumber}</p>
+      <p><strong>Summa:</strong> ${Number(item.amount).toLocaleString("uz-UZ")} so'm</p>
+      <p><strong>To'lov usuli:</strong> ${item.paymentMethod}</p>
+      <p><strong>Sana:</strong> ${item.date}</p>
+      <p><strong>Holat:</strong> ${item.status}</p>
+      <button class="delete-payment" data-id="${item.id}">O'chirish</button>
+      <button class="edit-payment" data-id="${item.id}">Tahrirlash</button>
+    `;
 
+    paymentsList.append(paymentCard);
+  });
+}
+
+// To'lov qidirish
+paymentSearch.addEventListener("input", () => {
+  getPayments();
+});
+
+// To'lov qo'shish formasini ochish
+openPaymentForm.addEventListener("click", () => {
+  paymentForm.reset();
+  paymentForm.style.display = "flex";
+  editPaymentForm.style.display = "none";
+});
+
+// To'lov qo'shishni bekor qilish
 cancelPayment.addEventListener("click", () => {
+  paymentForm.reset();
   paymentForm.style.display = "none";
 });
 
+// To'lov qo'shish
 paymentForm.addEventListener("submit", async (e) => {
-  e.preventDefault()
-   let newPayment = {
+  e.preventDefault();
+
+  let newPayment = {
     guestName: paymentGuest.value,
     roomNumber: Number(paymentRoom.value),
     amount: Number(paymentAmount.value),
@@ -650,18 +697,119 @@ paymentForm.addEventListener("submit", async (e) => {
     status: paymentStatus.value
   };
 
-   try {
-    await fetch(paymentsAPI, {
-    method:"POST",
-    headers:{"Content-Type": "application/json"},
-    body:JSON.stringify(newPayment)
-  })
-  
-  await getPayments();
-  paymentForm.style.display = "none"
+  try {
+    let res = await fetch(paymentsAPI, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(newPayment)
+    });
 
-   } catch (error) {
+    if (!res.ok) {
+      throw new Error("To'lov qo'shilmadi");
+    }
+
+    paymentForm.reset();
+    paymentForm.style.display = "none";
+
+    await getPayments();
+  } catch (error) {
     console.log(error.message);
-    
-   }
-})
+  }
+});
+
+// To'lovlarni o'chirish va tahrirlash
+paymentsList.addEventListener("click", async (e) => {
+  let id = e.target.dataset.id;
+
+  // DELETE
+  if (e.target.classList.contains("delete-payment")) {
+    try {
+      let res = await fetch(paymentsAPI + "/" + id, {
+        method: "DELETE"
+      });
+
+      if (!res.ok) {
+        throw new Error("To'lov o'chirilmadi");
+      }
+
+      await getPayments();
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
+
+  // EDIT
+  if (e.target.classList.contains("edit-payment")) {
+    try {
+      let res = await fetch(paymentsAPI + "/" + id);
+      let data = await res.json();
+
+      editingPaymentId = data.id;
+
+      editPaymentGuest.value = data.guestName;
+      editPaymentRoom.value = data.roomNumber;
+      editPaymentAmount.value = data.amount;
+      editPaymentMethod.value = data.paymentMethod;
+      editPaymentDate.value = data.date;
+      editPaymentStatus.value = data.status;
+
+      paymentForm.style.display = "none";
+      editPaymentForm.style.display = "flex";
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
+});
+
+// To'lovni tahrirlash
+editPaymentForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  let updatedPayment = {
+    guestName: editPaymentGuest.value,
+    roomNumber: Number(editPaymentRoom.value),
+    amount: Number(editPaymentAmount.value),
+    paymentMethod: editPaymentMethod.value,
+    date: editPaymentDate.value,
+    status: editPaymentStatus.value
+  };
+
+  try {
+    let res = await fetch(paymentsAPI + "/" + editingPaymentId, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(updatedPayment)
+    });
+
+    if (!res.ok) {
+      throw new Error("To'lov tahrirlanmadi");
+    }
+
+    editPaymentForm.reset();
+    editPaymentForm.style.display = "none";
+    editingPaymentId = null;
+
+    await getPayments();
+  } catch (error) {
+    console.log(error.message);
+  }
+});
+
+// To'lov tahrirlashni bekor qilish
+cancelEditPayment.addEventListener("click", () => {
+  editPaymentForm.reset();
+  editPaymentForm.style.display = "none";
+  editingPaymentId = null;
+});
+
+
+/* 7. SAYTNI ISHGA TUSHIRISH */
+
+getRooms();
+getGuests();
+getBookings();
+getPayments();

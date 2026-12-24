@@ -97,6 +97,12 @@ let cancelEditPayment = document.getElementById("cancelEditPayment");
 let editingPaymentId = null;
 
 
+
+
+let totalGuests = document.getElementById("totalGuests")
+let totalBookings = document.getElementById("totalBookings")
+ 
+
 /* 2. API MANZILLARI */
 
 let API = "https://6b2b7d40a06f6c5a277f0396.mockapi.io/rooms";
@@ -272,6 +278,7 @@ async function getGuests() {
   try {
     let res = await fetch(guestsAPI);
     let data = await res.json();
+    totalGuests.textContent = data.length;
 
     let searchValue = guestSearch.value.trim().toLowerCase();
 
@@ -433,6 +440,7 @@ async function getBookings() {
   try {
     let res = await fetch(bookingsAPI);
     let data = await res.json();
+    totalBookings.textContent = data.length;
 
     let searchValue = bookingSearch.value.trim().toLowerCase();
 

@@ -101,6 +101,9 @@ let editingPaymentId = null;
 
 let totalGuests = document.getElementById("totalGuests")
 let totalBookings = document.getElementById("totalBookings")
+
+
+let phoneError = document.getElementById("phoneError");
  
 
 /* 2. API MANZILLARI */
@@ -361,14 +364,18 @@ cancelGuest.addEventListener("click", () => {
 // Mehmon qo'shish
 addGuests.addEventListener("submit", async (e) => {
   e.preventDefault();
-
+ 
+  let phone = guestPhone.value.trim();
   let newGuest = {
     name: guestName.value,
     phone: guestPhone.value,
     email: guestEmail.value,
     registeredDate: guestRegisteredDate.value
   };
-
+if (!phone.startsWith("+998") || phone.length !== 13) {
+  phoneError.textContent = "Nomer +998 bilan boshlanishi va 13 ta belgidan iborat bo‘lishi kerak";
+  return;
+}
   try {
     let res = await fetch(guestsAPI, {
       method: "POST",

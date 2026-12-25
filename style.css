@@ -900,117 +900,8 @@ body {
   font-size: 14px;
 }
 
-@media (max-width: 1200px) {
-  .stats,
-  .dashboard-stats,
-  .cards-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  #roomsList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
-/* 
-   900px
- */
-
-@media (max-width: 900px) {
-  .sidebar {
-    width: 200px;
-    padding: 20px;
-  }
-
-  .main {
-    margin-left: 0;
-    padding: 20px;
-  }
-
-  #guestsList,
-  #bookingsList,
-  #paymentsList {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 
-   600px
-*/
-
-@media (max-width: 600px) {
-  .sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-    padding: 15px;
-  }
-
-  .sidebar ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .sidebar li {
-    margin: 0;
-  }
-
-  .main {
-    width: 100%;
-    padding: 15px;
-  }
-
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .stats,
-  .dashboard-stats,
-  .cards-container,
-  #roomsList {
-    grid-template-columns: 1fr;
-  }
-
-  .payment-header,
-  .room-header,
-  .guest-header,
-  .booking-header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .payment-header input,
-  .room-header input,
-  .guest-header input,
-  .booking-header input {
-    width: 100%;
-  }
-
-  button {
-    max-width: 100%;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-
-  h2 {
-    font-size: 20px;
-  }
-
-  #roomForm,
-  #guestForm,
-  #bookingForm,
-  #paymentForm,
-  #editGuestForm {
-    width: 100%;
-    max-width: 100%;
-    padding: 18px;
-  }
-}
 
 #editPaymentForm button {
   padding: 12px;
@@ -1114,4 +1005,152 @@ body {
 
 #editPaymentForm button[type="button"] {
   background: #475569;
+}
+
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #roomsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+    padding: 20px 15px;
+  }
+
+  .main-content {
+    padding: 20px;
+    min-width: 0;
+  }
+
+  #guestsList,
+  #bookingsList,
+  #paymentsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 15px;
+  }
+
+  .logo {
+    margin-bottom: 15px;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .menu a {
+    margin-bottom: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .navbar-actions input {
+    width: 100%;
+  }
+
+  .dashboard,
+  #roomsList,
+  #guestsList,
+  #bookingsList,
+  #paymentsList {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .stats-card {
+    padding: 20px;
+  }
+
+  .room-header,
+  .guests-header,
+  .booking-header,
+  .payment-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .room-header button,
+  .guests-header button,
+  .booking-header button,
+  .payment-header button {
+    width: 100%;
+  }
+
+  .guests-header input,
+  .booking-header input,
+  .payment-header input {
+    width: 100%;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  .recent-bookings {
+    overflow-x: auto;
+  }
+}
+
+
+@media (max-width: 380px) {
+  .main-content {
+    padding: 10px;
+  }
+
+  .stats-card h2 {
+    font-size: 24px;
+  }
+
+  .menu a {
+    font-size: 12px;
+    padding: 8px;
+  }
 }
